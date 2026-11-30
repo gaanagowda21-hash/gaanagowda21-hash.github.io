@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="myPortfolio">
+<head>
+<!-- Basic webpage information -->
+ <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ganashree | Personal Portfolio</title>
+ <!-- AngularJS Library -->
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+<style>
+/* GENERAL STYLING */
+     * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+ body {
+            font-family: Arial, sans-serif;
+            background-color: floralwhite;
+            color: black;
+        }
+/* HEADER */
+   header {
+            background-color: maroon;
+            color: white;
+            padding: 20px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+  header h2 {
+            letter-spacing: 3px;
+            font-size: 22px;
+        }
+/* NAVIGATION */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: burgundy;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+
+menu {
+            display: flex;
+            gap: 25px;
+        }
+menu a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+menu a:hover {
+    color: gold;
+    transform: translateY(-4px);
+}        /* HOME SECTION */
+
+        .home {
+            min-height: 620px;
+            display: grid;
+            grid-template-columns: 60% 40%;
+            align-items: center;
+            padding: 60px 8%;
+            background-color: mistyrose;
+            position: relative;
+        }
+
+        .home-text {
+            z-index: 2;
+        }
+
+        .home-text h3 {
+            color: maroon;
+            letter-spacing: 3px;
+            font-size:25px;
+            margin-bottom: 25px;
+        }
+
+        .home-text h1 {
+            font-size: 65px;
+            line-height: 1.1;
+            color: black;
+        }
+
+        .home-text h1 span {
+            color: darkorange;
+            font-family: Georgia, serif;
+            font-style: italic;
+        }
+
+        .home-text h2 {
+            margin-top: 20px;
+            color: darkslategray;
+            font-size: 23px;
+        }
+
+        .home-text p {
+            max-width: 500px;
+            margin-top: 20px;
+            line-height: 2;
+            font-size: 18px;
+            color: dimgray;
+        }
+
+        .explore {
+            display: inline-block;
+            margin-top: 30px;
+            background-color: maroon;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+.cv-button {
+    display: inline-block;
+    margin-top: 20px;
+    margin-left: 15px;
+    background-color: darkorange;
+    color: white;
+    padding: 15px 30px;
+    border-radius: 30px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.cv-button:hover {
+    background-color: maroon;
+}
+               /* PROFILE IMAGE */
+
+        .photo {
+            position: relative;
+            text-align: center;
+        }
+
+ .photo img {
+            width: 330px;
+            height: 420px;
+            object-fit: cover;
+            border-radius: 160px 160px 15px 15px;
+            border: 10px solid white;
+            box-shadow: 15px 15px 0px maroon;
+            transition: 0.4s;
+        }
+
+        
+        figcaption {
+            margin-top: 20px;
+            color: maroon;
+            font-weight: bold;
+        }
+
+        /* COMMON HEADINGS */
+
+        .title {
+            font-size: 42px;
+            margin-bottom: 25px;
+            color: maroon;
+            font-family: Georgia, serif;
+        }
+
+        /* ABOUT SECTION */
+
+        .about {
+            padding: 100px 12%;
+            background-color: white;
+        }
+
+        .about-content {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .about p {
+    line-height: 2;
+    margin-bottom: 25px;
+    color: dimgray;
+    font-size: 19px;
+}
+        .about mark {
+            background-color: gold;
+            padding: 3px;
+        }
+
+        .about q {
+            color: maroon;
+            font-weight: bold;
+        }
+
+        blockquote {
+            margin-top: 30px;
+            padding: 25px;
+            background-color: mistyrose;
+            border-left: 6px solid maroon;
+            font-family: Georgia, serif;
+            font-size: 20px;
+        }
+
+        /* EDUCATION SECTION */
+
+        .education {
+            padding: 100px 10%;
+            background-color: oldlace;
+        }
+
+        .education-card {
+            background-color: white;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border-left: 7px solid maroon;
+            box-shadow: 5px 5px 15px lightgray;
+            transition: 0.3s;
+        }
+
+        summary {
+            cursor: pointer;
+            font-size: 20px;
+            font-weight: bold;
+            color: maroon;
+        }
+
+        details p {
+            line-height: 2;
+            margin-top: 15px;
+        }
+
+        time {
+            color: darkred;
+            font-weight: bold;
+        }
+
+        /* SKILLS SECTION */
+
+        .skills {
+            padding: 50px 8%;
+            background-color: lavenderblush;
+        }
+
+        .skills-intro {
+            max-width: 100%;
+            line-height: 2;
+            margin-bottom: 45px;
+font-size: 20px;
+color:black;        }
+
+       
+        /* ANGULARJS SKILL DETAILS */
+
+        .skill-information {
+            margin-top: 65px;
+            padding: 60px;
+            background-color: white;
+            border-radius: 15px;
+        }
+
+        .skill-information h3 {
+            color: maroon;
+            margin-bottom: 20px;
+        }
+
+        .skill-box {
+            padding: 18px;
+            margin: 15px 0;
+            background-color: oldlace;
+            border-left: 5px solid maroon;
+            border-radius: 5px;
+        }
+
+        .skill-box h4 {
+            color: maroon;
+            margin-bottom: 10px;
+        }
+
+        progress {
+            width: 180px;
+            height: 12px;
+            accent-color: maroon;
+        }
+
+        /* SOFT SKILLS */
+
+        fieldset {
+            margin-top: 50px;
+            padding: 30px;
+            border: 2px solid maroon;
+            border-radius: 12px;
+        }
+
+        legend {
+            color: maroon;
+            font-size: 22px;
+            font-weight: bold;
+            padding: 10px;
+        }
+
+       
+.soft {
+    display: inline-block;
+    background-color: lightpink;
+    color: black;
+    padding: 12px 20px;
+    margin: 8px;
+    border-radius: 25px;
+}
+
+
+.soft:nth-child(1) {
+    background-color: lightpink;
+}
+
+.soft:nth-child(2) {
+    background-color: lavender;
+}
+
+.soft:nth-child(3) {
+    background-color: lightblue;
+}
+
+.soft:nth-child(4) {
+    background-color: lightgreen;
+}
+
+.soft:nth-child(5) {
+    background-color: peachpuff;
+}
+
+.soft:nth-child(6) {
+    background-color: lightyellow;
+}
+
+        .soft:hover {
+            background-color: coral;
+            transform: translateY(-5px);
+        }
+
+        /* PROJECTS SECTION */
+
+        .projects {
+            padding: 100px 8%;
+            background-color: white;
+        }
+
+        .project-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        
+
+.project-card {
+    padding: 45px 35px;
+    background-color: white;
+    border: 2px solid maroon;
+    border-left: 8px solid maroon;
+    border-radius: 18px;
+    margin: 10px;
+    min-height: 220px;
+}
+
+       
+.project-card h3 {
+    color: maroon;
+    font-size: 26px;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+        
+.project-card p {
+    color: #333333;
+    font-size: 18px;
+    line-height: 2;
+}
+
+
+/* VOLUNTEERING SECTION */
+
+#volunteering {
+    background-color: lavender;
+    padding: 60px 8%;
+    margin-top: 40px;
+}
+
+#volunteering h2 {
+    font-size: 36px;
+    color: maroon;
+    margin-bottom: 25px;
+}
+
+#volunteering h3 {
+    font-size: 25px;
+    color: #5b2525;
+}
+
+#volunteering p {
+    font-size: 21px;
+    line-height: 1.8;
+}
+
+        /* CERTIFICATES */
+
+        .certificates {
+            padding: 90px 10%;
+            background-color: oldlace;
+        }
+
+        .certificate-card {
+            background-color: white;
+            padding: 25px;
+            margin: 15px 0;
+            border-radius: 10px;
+            border-left: 6px solid gold;
+        }
+
+        .certificate-card h3 {
+            color: maroon;
+        }
+
+.certificate-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+        .certificate-card a {
+            color: teal;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .certificate-card a:hover {
+            color: coral;
+            text-decoration: underline;
+        }
+
+        /* CONTACT */
+
+        .contact {
+            padding: 90px 10%;
+            background-color: black;
+            color: white;
+            text-align: center;
+        }
+
+        .contact h2 {
+            color: gold;
+        }
+
+        address {
+            font-style: normal;
+            line-height: 3;
+            margin-top: 25px;
+        }
+
+        .contact a {
+            color: lightgreen;
+            text-decoration: none;
+        }
+
+        .contact a:hover {
+            color: coral;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background-color: maroon;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media(max-width: 768px) {
+
+            header {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            menu {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .home {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 50px;
+            }
+
+            .home-text h1 {
+                font-size: 43px;
+            }
+
+            .photo img {
+                width: 260px;
+                height: 330px;
+            }
+
+            .skill-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .project-container {
+                grid-template-columns: 1fr;
+            }
+
+            .title {
+                font-size: 32px;
+            }
+
+        }
+
+        @media(max-width: 400px) {
+
+            .skill-container {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body ng-controller="portfolioController">
+
+    <!-- HEADER -->
+
+    <header>
+
+        <h2>MY PORTFOLIO</h2>
+
+        <menu>
+
+            <a href="#home">Home</a>
+
+            <a href="#about">About</a>
+
+            <a href="#education">Education</a>
+
+            <a href="#skills">Skills</a>
+
+            <a href="#projects">Projects</a>
+                        
+           <a href="#volunteering">Volunteering</a>
+
+           <a href="#certificates">Certificates</a>
+              
+  <a href="#contact">Contact</a>
+            
+        </menu>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main>
+
+        <!-- HOME -->
+
+        <article class="home" id="home">
+
+            <div class="home-text">
+
+                <h3>WELCOME TO MY PROFILE</h3>
+
+                <h1>
+                   
+                    <span> Ganashree.C.M </span>
+                </h1>
+
+                <h2>BCA Data Science Student</h2>
+
+                <p>
+                    Welcome to my personal space!
+                    I am a student interested in technology,
+                    programming and creative problem-solving.
+                    This website showcases my educational journey,
+                    technical knowledge, projects and achievements.
+                </p>
+
+                <a href="#about" class="explore">
+                    Explore My Journey →
+                </a>
+<a href="cv/Ganashree_CV.pdf" download="Ganashree_CV.pdf" class="cv-button">
+    ⬇ Download My CV
+</a>
+<a href="cv/Ganashree_CV.pdf" target="_blank" class="cv-button">
+    View My CV
+</a>
+           </div>
+
+        </article>
+
+
+        <!-- ABOUT ME -->
+
+        <article class="about" id="about">
+
+            <h2 class="title">A Little About Me</h2>
+
+            <div class="about-content">
+
+                <p>
+                    Hello! I am <mark>Ganashree.C.M</mark>,
+                    pursuing BCA Data Science at
+                    <abbr title="Amrita Vishwa Vidyapeetham">
+                        Amrita Vishwa Vidyapeetham
+                    </abbr>,
+                    Mysuru. I am interested in computers,
+                    programming and modern technologies.
+                    I enjoy exploring new concepts and
+                    understanding how technology works.
+                </p>
+
+                <p>
+                    Throughout my academic journey,
+                    I have explored different programming languages,
+                    database management and web technologies.
+                    I believe practical learning is important
+                    because it helps me understand concepts
+                    beyond textbooks. I also enjoy participating
+                    in academic activities and improving my skills.
+                </p>
+
+                <p>
+                    My personal goal is to become more confident
+                    in my abilities and develop a strong technical
+                    foundation. I believe that <q>learning never
+                    stops</q>, and every new experience gives me
+                    an opportunity to improve.
+                </p>
+
+                <blockquote>
+                    "Dream big, start small, learn every day
+                    and keep moving forward."
+                </blockquote>
+
+            </div>
+
+        </article>
+
+
+        <!-- EDUCATION -->
+
+        <article class="education" id="education">
+
+            <h2 class="title">My Academic Journey</h2>
+
+            <p>
+                My education has helped me build knowledge
+        and develop an interest in technology.
+        Each stage has contributed to my learning
+        and personal development.
+                Click below to explore my qualifications.
+            </p>
+
+            <details class="education-card">
+
+    <summary>SSLC - School Education</summary>
+
+    <p>
+        Institution: Ideal Jawa Rotary School
+        <br>
+        Qualification: SSLC
+        <br>
+        Year: <time>2022</time>
+        <br>
+        Status: Completed
+    </p>
+
+</details>
+            <details class="education-card">
+
+    <summary>PUC - Pre-University Education</summary>
+
+    <p>
+        Institution: Anadathirtha PU College
+        <br>
+        Qualification: PUC
+        <br>
+        Year: <time>2024</time>
+        <br>
+        Status: Completed
+    </p>
+
+</details>
+           <details class="education-card">
+
+    <summary>Undergraduate Degree</summary>
+
+    <p>
+        Institution: Amrita Vishwa Vidyapeetham
+        <br>
+        Campus: Mysuru
+        <br>
+        Course: BCA Data Science
+        <br>
+        Academic Year: <time>2025</time>
+        <br>
+        Status: Currently Pursuing
+    </p>
+
+</details>
+        </article>
+
+
+        <!-- SKILLS -->
+
+        <article class="skills" id="skills">
+
+           
+          
+            <!-- ANGULARJS SKILL ARRAY -->
+
+            <div class="skill-information">
+
+              <h2 class="title">My Technical Skills</h2>
+
+                <p>
+                    "An overview of the programming languages, technologies and concepts I have explored throughout my academic journey."                </p>
+
+                <div ng-repeat="skill in skills">
+
+                    <div class="skill-box">
+
+                        <h4>{{skill.name}}</h4>
+
+                        <p>
+                            Topics: {{skill.topics}}
+                        </p>
+
+                                            </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- SOFT SKILLS -->
+
+            <fieldset>
+
+                <legend>My Soft Skills</legend>
+
+                <span class="soft">Communication</span>
+
+                <span class="soft">Teamwork</span>
+
+                <span class="soft">Leadership</span>
+
+                <span class="soft">Time Management</span>
+
+                <span class="soft">Creativity</span>
+
+                <span class="soft">Quick Learning</span>
+
+            </fieldset>
+
+        </article>
+
+
+        <!-- PROJECTS -->
+
+        <article class="projects" id="projects">
+
+            <h2 class="title">My Projects</h2>
+
+            <div class="project-container">
+
+                <div class="project-card">
+
+                    <h3>01. Personal Portfolio</h3>
+
+                    <p>
+                        A personal website developed using
+                        HTML, CSS and JavaScript to display
+                        my profile, skills and achievements.
+                    </p>
+
+                </div>
+
+                <div class="project-card">
+
+                    <h3>02. Car Rental System</h3>
+
+                    <p>
+                        A database management project
+                        developed using SQL to organise
+                        customer, vehicle and rental details.
+                    </p>
+
+                </div>
+
+                <div class="project-card">
+
+                    <h3>03. Web Design</h3>
+
+                    <p>
+                        Academic web designing activities
+                        using HTML elements, CSS properties
+                        and different layouts.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </article>
+
+
+
+<!-- VOLUNTEERING SECTION -->
+
+<section id="volunteering">
+    <h2>Volunteering</h2>
+
+    <div class="volunteering-box">
+        <h3>College Volunteering Activities</h3>
+
+        <p>
+            Actively participated in college volunteering activities
+            during the Orientation Programme and Amma's visit.
+        </p>
+
+        <p>
+            Volunteered during the college Orientation Programme.
+            Participated as a volunteer during Amma's visit.
+            Worked with the team and supported the events.
+        </p>
+
+        <p>
+            These experiences helped me develop teamwork,
+            communication and responsibility.
+        </p>
+    </div>
+</section>
+
+        <!-- CERTIFICATES -->
+
+        <article class="certificates" id="certificates">
+
+            <h2 class="title">My Certificates</h2>
+
+            <p>
+                Every certificate represents a new
+                learning experience and achievement.
+            </p>
+
+
+<div class="certificate-card">
+    <a href="certificates/java.jpg.png" target="_blank">
+        <img src="certificates/java.jpg.png" alt="Java Certificate">
+    </a>
+    <h3>Java Programming</h3>
+</div>
+
+<div class="certificate-card">
+    <a href="certificates/data-analytics.jpg.png" target="_blank">
+        <img src="certificates/data-analytics.jpg.png" alt="Cisco Data Analytics Certificate">
+    </a>
+    <h3>Cisco Data Analytics</h3>
+</div>
+
+<div class="certificate-card">
+    <h3>Python Programming - Certificate 1</h3>
+    <a href="certificates/python1.pdf.pdf" target="_blank">
+        View Python Certificate 1
+    </a>
+</div>
+
+<div class="certificate-card">
+    <h3>Python Programming - Certificate 2</h3>
+    <a href="certificates/python2.pdf.pdf" target="_blank">
+        View Python Certificate 2
+    </a>
+</div>
+      
+
+        </article>
+
+
+        <!-- CONTACT -->
+
+        <article class="contact" id="contact">
+
+            <h2 class="title">Let's Connect.</h2>
+
+            <p>
+                Thank you for visiting my portfolio.
+                Let's connect and share ideas.
+            </p>
+
+            <address>
+
+                Email:
+<a href="https://mail.google.com/mail/u/0/?view=cm&fs=1&to=gaanagowda21@gmail.com" target="_blank">
+    gaanagowda21@gmail.com
+</a>
+                
+                LinkedIn:
+                <a href="https://www.linkedin.com/"
+                   target="_blank">
+                    My LinkedIn Profile
+                </a>
+
+            </address>
+
+        </article>
+
+
+        
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            © 2026 Ganashree. All Rights Reserved.
+        </p>
+
+        <p>
+            Designed with HTML, CSS,JavaScript
+            and AngularJS.
+        </p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT AND ANGULARJS -->
+
+    <script>
+
+        // Create AngularJS application
+        var app = angular.module("myPortfolio", []);
+
+        // Create AngularJS controller
+        app.controller("portfolioController", function($scope) {
+
+            // Array containing technical skill information
+            
+$scope.skills = [
+    {
+        name: "HTML",
+        topics: "Basic Tags, Tables, Forms, Graphics, Media and APIs"
+    },
+    {
+        name: "CSS",
+        topics: "Backgrounds, Borders, Margins, Box Model, Text Styling, Lists, Links, Tables, Float, Inline Blocks, Rounded Corners, Pseudo-classes and Pseudo-elements"
+    },
+    {
+        name: "Python",
+        topics: "Data Types, Variables, Operators, Conditional Statements, Loops, Strings, Lists and Tuples"
+    },
+    {
+        name: "Java",
+        topics: "JDK, Classes, Objects, Constructors, Inheritance and Exception Handling"
+    },
+    {
+        name: "SQL",
+        topics: "Tables, Queries, Joins, Set Operators and Database Operations"
+    },
+    {
+        name: "C Programming",
+        topics: "Variables, Data Types, Operators, Conditional Statements, Loops, Arrays and Functions"
+    }
+];
+        });
+
+        // Normal JavaScript welcome message
+        window.onload = function() {
+
+            console.log("Welcome to Ganashree's Portfolio!");
+
+        };
+
+    </script>
+e
+</body>
+
+</html>
